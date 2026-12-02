@@ -10,6 +10,22 @@
   gtag('js', new Date());
   gtag('config', 'AW-18576694667');
 </script>
+<!-- Meta Pixel (dataset 1926615628749801) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1926615628749801');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1926615628749801&ev=PageView&noscript=1"
+/></noscript>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מה שזז – סטודיו לתנועה בתל אביב</title>
@@ -226,7 +242,7 @@ a{color:#A9431E}a:hover{color:#7E2F12}
 </div>
 </div>
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px 24px; font-size: 13px; line-height: 1.6; color: #D9CDBA; opacity: .85">
-<p style="margin: 0; border-top: 1px solid #2A241D; padding-top: 16px">פרטיות: האתר משתמש בכלי המדידה של Google (Analytics ו-Ads) ובעוגיות, כדי להבין איך מגיעים אלינו ובמה משתמשים באתר, ולשפר אותו. לא נאספים כאן שם, טלפון או מייל. אפשר לחסום עוגיות בהגדרות הדפדפן. <a href="https://policies.google.com/technologies/partner-sites?hl=iw" target="_blank" rel="noopener" style="color: #F4ECDF">איך Google משתמשת בנתונים</a></p>
+<p style="margin: 0; border-top: 1px solid #2A241D; padding-top: 16px">פרטיות: האתר משתמש בכלי המדידה של Google (Analytics ו-Ads), בפיקסל של Meta (פייסבוק ואינסטגרם) ובעוגיות, כדי להבין איך מגיעים אלינו ובמה משתמשים באתר, ולשפר אותו. לא נאספים כאן שם, טלפון או מייל. אפשר לחסום עוגיות בהגדרות הדפדפן. <a href="https://policies.google.com/technologies/partner-sites?hl=iw" target="_blank" rel="noopener" style="color: #F4ECDF">איך Google משתמשת בנתונים</a> · <a href="https://www.facebook.com/privacy/policies/cookies/" target="_blank" rel="noopener" style="color: #F4ECDF">מדיניות העוגיות של Meta</a></p>
 </div>
 </footer>
 
@@ -259,6 +275,9 @@ a{color:#A9431E}a:hover{color:#7E2F12}
     var href = a.getAttribute('href');
     var text = (a.textContent || '').replace(/\s+/g, ' ').trim() || a.getAttribute('aria-label') || '';
     var name = eventName(href);
+    /* Meta Pixel: אירועים סטנדרטיים לפי סוג הלחיצה */
+    var fbMap = { click_whatsapp: 'Contact', click_trial: 'StartTrial', click_membership: 'InitiateCheckout', click_book_class: 'Schedule', click_schedule: 'ViewContent' };
+    if (typeof fbq === 'function' && fbMap[name]) fbq('track', fbMap[name], { content_name: (text || '').slice(0, 100) });
     gtag('event', name, {
       link_url: a.href,
       link_text: text.slice(0, 100),

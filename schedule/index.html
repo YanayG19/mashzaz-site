@@ -10,6 +10,22 @@
   gtag('js', new Date());
   gtag('config', 'AW-18576694667');
 </script>
+<!-- Meta Pixel (dataset 1926615628749801) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1926615628749801');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1926615628749801&ev=PageView&noscript=1"
+/></noscript>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מערכת השעות – מה שזז</title>
@@ -487,6 +503,9 @@ footer .links{display:flex;flex-wrap:wrap;gap:4px 18px}
     var href = a.getAttribute('href');
     var text = (a.textContent || '').replace(/\s+/g, ' ').trim() || a.getAttribute('aria-label') || '';
     var name = eventName(href);
+    /* Meta Pixel: אירועים סטנדרטיים לפי סוג הלחיצה */
+    var fbMap = { click_whatsapp: 'Contact', click_trial: 'StartTrial', click_membership: 'InitiateCheckout', click_book_class: 'Schedule', click_schedule: 'ViewContent' };
+    if (typeof fbq === 'function' && fbMap[name]) fbq('track', fbMap[name], { content_name: (text || '').slice(0, 100) });
     if (name === 'click_menu' && href.indexOf('#d-') === 0) return; /* פס הימים – לא נמדד */
     var params = { link_url: a.href, link_text: text.slice(0, 100), link_area: area(a), transport_type: 'beacon' };
     if (a.id === 'd-book') params.class_name = document.getElementById('d-name').textContent;
