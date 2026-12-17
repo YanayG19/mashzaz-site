@@ -50,6 +50,12 @@ src="https://www.facebook.com/tr?id=1926615628749801&ev=PageView&noscript=1"
 body{margin:0;background:#F4ECDF}
 html{scroll-behavior:smooth}
 a{color:#A9431E}a:hover{color:#7E2F12}
+.friends-stamp{position:absolute;top:-18px;left:-12px;width:118px;height:118px;border-radius:50%;background:#A9431E;color:#F4ECDF;text-decoration:none;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 10px 22px -12px rgba(126,47,18,.8);transition:transform .25s ease;animation:stamp-in .6s ease-out .4s both}
+.friends-stamp:hover,.friends-stamp:focus-visible{color:#F4ECDF;transform:rotate(-4deg) scale(1.06)}
+.friends-stamp span.ring{width:104px;height:104px;border-radius:50%;border:1.5px dashed rgba(244,236,223,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;box-sizing:border-box}
+@keyframes stamp-in{0%{opacity:0;transform:rotate(-40deg) scale(1.6)}70%{opacity:1;transform:rotate(-8deg) scale(.95)}100%{transform:rotate(-12deg) scale(1)}}
+@media (max-width:600px){.friends-stamp{width:98px;height:98px;top:-14px;left:-6px}.friends-stamp span.ring{width:86px;height:86px}}
+@media (prefers-reduced-motion:reduce){.friends-stamp{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -91,7 +97,17 @@ a{color:#A9431E}a:hover{color:#7E2F12}
 </div>
 </div>
 <div style="flex: 1 1 360px; min-width: 0; max-width: 520px; margin: 0 auto">
+<div style="position: relative">
 <img src="assets/photo-07.jpg" alt="שני מתאמנים בתרגיל מובמנט בזוגות, נוגעים ברצפה בתנועה משותפת" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; display: block">
+<a href="#friends" class="friends-stamp" aria-label="חבר מביא חבר: 25% הנחה לשניכם"><span class="ring" aria-hidden="true"><span style="font-size: 12px; font-weight: 500">חבר מביא חבר</span><span style="font-family: Rubik, Heebo, sans-serif; font-weight: 900; font-size: 30px; line-height: 1.05">25%</span><span style="font-size: 12px; font-weight: 500">לשניכם</span></span></a>
+</div>
+<section id="friends" aria-label="חבר מביא חבר" style="margin-top: 18px; background: #FBF6EE; border: 1px solid #DCCFBB; border-radius: 22px; padding: 18px 20px; scroll-margin-top: 90px">
+<h2 style="margin: 0 0 8px; font-family: Rubik, Heebo, sans-serif; font-weight: 700; font-size: clamp(20px, 2.6vw, 24px); line-height: 1.25">במה שזז, חברים תמיד נהנים יותר</h2>
+<p style="margin: 0 0 6px; color: #4A4238"><strong style="color: #1B1712">מגיעים ביחד?</strong> כל אחד מכם מקבל 25% הנחה לחודשיים הראשונים.</p>
+<p style="margin: 0 0 14px; color: #4A4238"><strong style="color: #1B1712">כבר מתאמנים אצלנו?</strong> הביאו חבר: הוא מקבל 25% הנחה לחודשיים הראשונים, ואתם 25% על החודשיים הבאים שלכם.</p>
+<p style="margin: -8px 0 12px; font-size: 13px; color: #4A4238">ההנחה חלה על כל המנויים.</p>
+<a href="https://wa.me/972552930988?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%A8%20%D7%9E%D7%91%D7%99%D7%90%20%D7%97%D7%91%D7%A8%20%D7%91%D7%9E%D7%94%20%D7%A9%D7%96%D7%96" target="_blank" rel="noopener" style="font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.5A9 9 0 1 1 8 20z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"></path></svg>ספרו לנו בווטסאפ ←</a>
+</section>
 </div>
 </section>
 
