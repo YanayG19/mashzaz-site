@@ -504,8 +504,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:4px 18px}
     var text = (a.textContent || '').replace(/\s+/g, ' ').trim() || a.getAttribute('aria-label') || '';
     var name = eventName(href);
     /* Meta Pixel: אירועים סטנדרטיים לפי סוג הלחיצה */
-    var fbMap = { click_whatsapp: 'Contact', click_trial: 'StartTrial', click_membership: 'InitiateCheckout', click_book_class: 'Schedule', click_schedule: 'ViewContent' };
+    var fbMap = { click_whatsapp: 'Contact', click_trial: 'StartTrial', click_book_class: 'Schedule', click_schedule: 'ViewContent' };
     if (typeof fbq === 'function' && fbMap[name]) fbq('track', fbMap[name], { content_name: (text || '').slice(0, 100) });
+    /* כרטיסיות: אירוע מותאם, כדי ש-InitiateCheckout יגיע רק מדף התשלום האמיתי בארבוקס (19.12.2026) */
+    if (typeof fbq === 'function' && name === 'click_membership') fbq('trackCustom', 'ClickMembership', { content_name: (text || '').slice(0, 100) });
     if (name === 'click_menu' && href.indexOf('#d-') === 0) return; /* פס הימים – לא נמדד */
     var params = { link_url: a.href, link_text: text.slice(0, 100), link_area: area(a), transport_type: 'beacon' };
     if (a.id === 'd-book') params.class_name = document.getElementById('d-name').textContent;

@@ -292,8 +292,10 @@ a{color:#A9431E}a:hover{color:#7E2F12}
     var text = (a.textContent || '').replace(/\s+/g, ' ').trim() || a.getAttribute('aria-label') || '';
     var name = eventName(href);
     /* Meta Pixel: אירועים סטנדרטיים לפי סוג הלחיצה */
-    var fbMap = { click_whatsapp: 'Contact', click_trial: 'StartTrial', click_membership: 'InitiateCheckout', click_book_class: 'Schedule', click_schedule: 'ViewContent' };
+    var fbMap = { click_whatsapp: 'Contact', click_trial: 'StartTrial', click_book_class: 'Schedule', click_schedule: 'ViewContent' };
     if (typeof fbq === 'function' && fbMap[name]) fbq('track', fbMap[name], { content_name: (text || '').slice(0, 100) });
+    /* כרטיסיות: אירוע מותאם, כדי ש-InitiateCheckout יגיע רק מדף התשלום האמיתי בארבוקס (19.12.2026) */
+    if (typeof fbq === 'function' && name === 'click_membership') fbq('trackCustom', 'ClickMembership', { content_name: (text || '').slice(0, 100) });
     gtag('event', name, {
       link_url: a.href,
       link_text: text.slice(0, 100),
