@@ -323,5 +323,32 @@ a{color:#A9431E}a:hover{color:#7E2F12}
   }
 })();
 </script>
+<script>
+/* העברת fbclid ממודעות Meta לארבוקס (19.12.2026): פיקסל Meta מוטמע גם בארבוקס, וכך רכישות שם משויכות למודעות */
+(function () {
+  var KEY = 'mz_fbclid', TRIAL = 'https://gznpuybe.web.arboxapp.com/membership/579648?whitelabel=Arbox&lang=he&referrer=SITE&location=22033';
+  function get() {
+    try {
+      var m = location.search.match(/[?&]fbclid=([^&#]+)/);
+      if (m) { var v = decodeURIComponent(m[1]); localStorage.setItem(KEY, JSON.stringify({ v: v, t: Date.now() })); return v; }
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && Date.now() - s.t < 7 * 864e5) return s.v;
+    } catch (e) {}
+    return '';
+  }
+  var fbclid = get();
+  document.addEventListener('click', function (e) {
+    if (!fbclid) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (!/arbox\.link\/XlO23GN3|arboxapp\.com\/(membership|group)/.test(href)) return;
+    var dest = href.indexOf('arbox.link/XlO23GN3') > -1 ? TRIAL : a.href;
+    if (dest.indexOf('fbclid=') > -1) return;
+    a.href = dest + (dest.indexOf('?') > -1 ? '&' : '?') + 'fbclid=' + encodeURIComponent(fbclid);
+    setTimeout(function () { a.setAttribute('href', href); }, 0);
+  });
+})();
+</script>
 </body>
 </html>
